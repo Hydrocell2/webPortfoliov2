@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Joaquin Cervero | Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#e9c349",
+                        "on-secondary-container": "#b7b5b4",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container": "#1f1f1f",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#313030",
+                        "outline-variant": "#4d4635",
+                        "secondary-container": "#474746",
+                        "tertiary-container": "#b5b3ac",
+                        "on-error-container": "#ffdad6",
+                        "inverse-surface": "#e2e2e2",
+                        "tertiary-fixed": "#e5e2db",
+                        "on-tertiary-container": "#464540",
+                        "on-background": "#e2e2e2",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#474746",
+                        "background": "#000000",
+                        "on-tertiary": "#31312b",
+                        "secondary": "#c8c6c5",
+                        "on-surface-variant": "#d0c5af",
+                        "error-container": "#93000a",
+                        "on-primary": "#3c2f00",
+                        "surface-dim": "#131313",
+                        "outline": "#99907c",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#303030",
+                        "surface-bright": "#393939",
+                        "on-primary-container": "#554300",
+                        "surface-container-highest": "#353535",
+                        "primary-fixed-dim": "#e9c349",
+                        "tertiary": "#d1cec7",
+                        "on-tertiary-fixed": "#1c1c17",
+                        "primary-container": "#d4af37",
+                        "surface-variant": "#353535",
+                        "primary-fixed": "#ffe088",
+                        "tertiary-fixed-dim": "#c9c6bf",
+                        "inverse-primary": "#735c00",
+                        "surface": "#131313",
+                        "primary": "#f2ca50",
+                        "surface-container-low": "#1b1b1b",
+                        "on-primary-fixed-variant": "#574500",
+                        "on-tertiary-fixed-variant": "#474741",
+                        "on-surface": "#e2e2e2",
+                        "on-primary-fixed": "#241a00",
+                        "surface-base": "#0e0e0e",
+                        "text-dim": "#99907c",
+                        "text-ghost": "#4d4635"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "32px",
+                        "container-max": "1200px",
+                        "card-padding": "24px",
+                        "section-gap": "128px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Sora"],
+                        "headline-lg": ["Sora"],
+                        "body-md": ["Sora"],
+                        "display-hero": ["Sora"],
+                        "headline-lg-mobile": ["Sora"],
+                        "body-lg": ["Sora"],
+                        "instructional": ["JetBrains Mono"],
+                        "label-tech": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-hero": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "instructional": ["12px", {"lineHeight": "1.4", "letterSpacing": "0.1em", "fontWeight": "400"}],
+                        "label-tech": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+            color: #e2e2e2;
+        }
+
+        .hud-border {
+            border: 1px solid rgba(153, 144, 124, 0.2);
+        }
+
+        .hud-glow:hover {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+            border-color: #d4af37;
+        }
+
+        .key-prompt {
+            border: 1px solid #99907c;
+            border-bottom: 3px solid #99907c;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: #1f1f1f;
+        }
+
+        .section-divider {
+            height: 1px;
+            width: 100%;
+            background: linear-gradient(90deg, transparent, rgba(153, 144, 124, 0.3), transparent);
+        }
+
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Bar -->
+<header class="bg-surface-container/80 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant/30 h-20">
+<nav class="flex justify-between items-center w-full px-gutter max-w-container-max mx-auto h-full">
+<div class="text-body-lg font-display-hero font-bold text-primary tracking-tighter">
+            Joaquin Cervero
+        </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors" href="#projects">Projects</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors" href="#about">About</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors" href="#tools">Tools</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors" href="#contact">Contact</a>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 font-label-tech font-bold hover:bg-primary hover:text-on-primary transition-all duration-100 uppercase tracking-wider">
+                Resume
+            </button>
+</div>
+<!-- Mobile Menu Icon -->
+<div class="md:hidden">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+</div>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[90vh] flex flex-col items-center justify-center pt-20 px-gutter overflow-hidden">
+<!-- Background Decorative Elements -->
+<div class="absolute top-1/4 -left-20 w-96 h-96 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-primary-container/10 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="max-w-container-max w-full grid grid-cols-1 md:grid-cols-12 gap-gutter items-center relative z-10">
+<div class="md:col-span-7 space-y-8">
+<div class="space-y-4">
+<p class="font-instructional text-instructional text-primary uppercase tracking-[0.3em] flex items-center gap-4">
+<span class="w-12 h-px bg-primary/40"></span>
+                        Hello, I'm
+                    </p>
+<h1 class="font-display-hero text-headline-lg-mobile md:text-display-hero text-primary leading-none">
+                        Joaquin <br/> Cervero
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                        I build the worlds you play in, and the intelligence behind them. A technical architect blending game design precision with full-stack engineering.
+                    </p>
+</div>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="bg-primary-container text-on-primary-container px-8 py-4 font-label-tech font-bold hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:bg-primary transition-all">
+                        VIEW PROJECTS
+                    </button>
+<button class="hud-border bg-surface-container px-8 py-4 font-label-tech font-bold text-primary hover:bg-surface-container-high transition-all flex items-center gap-2">
+<span class="key-prompt text-xs">E</span> ABOUT ME
+                    </button>
+</div>
+</div>
+<div class="md:col-span-5 relative mt-12 md:mt-0">
+<div class="hud-border p-2 bg-surface-container-highest rounded-xl rotate-3 transition-transform hover:rotate-0 duration-500">
+<img alt="Joaquin Cervero" class="w-full aspect-[3/4] object-cover rounded-lg shadow-2xl opacity-90" src="https://lh3.googleusercontent.com/aida/AP1WRLuHg_-O7a_-_iE9sJGdffxxHWQk-jBSe5F25mfHEY6wsChjK3IrCx-GPPrhNINYOgOPpwPEMHRRDn5rYLxm3l0C0ORXBhcTbQpeBwV5cSsSnAMKrGSmAKV9F8IkoWHUpvpeXV15mmiEeA8MQQw6xqzkNXoK5pZ4IcstWrpbulsbgQsclLNKmOlveQU0qpR4agd7X5Y8clE7HvorF9fnlikaVjcIlidYDLPkGHDhUGN5FMMRjya3yF2uI7w"/>
+</div>
+<!-- HUD Overlays -->
+<div class="absolute -top-4 -right-4 bg-surface-container-lowest hud-border p-3 rounded-lg hidden md:block floating-element">
+<p class="font-label-tech text-xs text-primary">STATUS: ONLINE</p>
+<p class="font-label-tech text-[10px] text-on-surface-variant">LATENCY: 12ms</p>
+</div>
+</div>
+</div>
+</section>
+<div class="section-divider my-section-gap"></div>
+<!-- About Section -->
+<section class="px-gutter max-w-container-max mx-auto py-20" id="about">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
+<div class="md:col-span-4 sticky top-32">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">Mission Log</h2>
+<p class="font-instructional text-instructional text-on-surface-variant uppercase mt-2">Background &amp; Expertise</p>
+</div>
+<div class="md:col-span-8 space-y-6">
+<div class="bg-surface-container p-8 hud-border relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl text-primary">terminal</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed relative z-10">
+                        Joaquin is a graduate of Entertainment and Multimedia Computing from Mapua University, based in the Philippines. Initially a Game Designer, now a Full-Stack Web Developer. He sets his sights on the future with evergrowing AI technologies, learning and applying concepts from his experience in both programming and multimedia.
+                    </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mt-4 relative z-10">
+                        Outside of work, there is a high chance he will be playing a video game, working out in the gym, playing guitar, reading manwha, or learning nihongo and watching anime. Away from the house, he may or may not be swimming or playing golf.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<div class="section-divider my-section-gap"></div>
+<!-- Projects Grid Section -->
+<section class="px-gutter max-w-container-max mx-auto py-20" id="projects">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">Featured Projects</h2>
+<p class="font-instructional text-instructional text-on-surface-variant uppercase tracking-widest mt-2">Deployment History // v2.0</p>
+</div>
+<div class="hidden md:block">
+<span class="material-symbols-outlined text-primary/40 text-4xl">grid_view</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Project 1 -->
+<div class="bg-surface-container-low hud-border rounded-lg overflow-hidden group hover:scale-[1.02] transition-all duration-300 hud-glow flex flex-col h-full">
+<div class="h-48 overflow-hidden relative">
+<img alt="E-Commerce API Documentation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLsLBhyO7ujtr6QiAD_HhqWUz5GthVenRrovuvtG0i2Yr83lwFkDYjuKGDGCfz4wIeQdBFyzH7R6vGweRZ0Q1IxzLcIF05JzqOh2cbfd1rFjBN4rnDrVSSmYFkg4eLJBj5gBPJKUG6Xmz13UIvAENxMYsUOrCp2B0sMprJoJDHE9mpe0QgL_dqhAiVr4llfDOhm_3UTFx_AzP1t52_lEHKVVGy3d29W2KyTldNi5qGIARKcATFom58NeT-8D"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+</div>
+<div class="p-6 flex flex-col flex-grow space-y-4">
+<div class="flex gap-2 flex-wrap">
+<span class="font-label-tech text-[10px] bg-primary/10 text-primary px-2 py-1 rounded">API</span>
+<span class="font-label-tech text-[10px] bg-surface-container-high text-on-surface-variant px-2 py-1 rounded">POSTMAN</span>
+</div>
+<h3 class="font-headline-md text-xl text-primary">E-Commerce API</h3>
+<p class="font-body-md text-sm text-on-surface-variant line-clamp-3">
+                        Dynamic E-Commerce Workflow Management. Features dynamic routes, real-time inventory, and secure authentication.
+                    </p>
+<div class="pt-4 mt-auto">
+<button class="text-primary font-label-tech text-xs uppercase tracking-widest flex items-center gap-2 group/btn">
+                            Access Docs <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="bg-surface-container-low hud-border rounded-lg overflow-hidden group hover:scale-[1.02] transition-all duration-300 hud-glow flex flex-col h-full">
+<div class="h-48 overflow-hidden relative">
+<img alt="Course Booking API" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLuViyAjyPIFEyBp2qzGsIqhYcTzdHxjyXKgvn8S2pHhFHelt6AWcAKKgzK8GdyEUJdWWKaS3XnAtOx3QefvxFTBDxuHIBvvSFqc4dY-AjIrC2OdcDI1vQUsevgsfjhxUbX8lTwSiiUO34WCCYbbiEet2E1hv7pEk9aU--AsXFHAIutGE8T0TPrKDF6sPO7Iu-CiF2-OAogtNrV7wvOL6XWJ3y8nOyNDVnwvIpqxn2NKuz9-fbVb8P0BCi1Z"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+</div>
+<div class="p-6 flex flex-col flex-grow space-y-4">
+<div class="flex gap-2 flex-wrap">
+<span class="font-label-tech text-[10px] bg-primary/10 text-primary px-2 py-1 rounded">REST</span>
+<span class="font-label-tech text-[10px] bg-surface-container-high text-on-surface-variant px-2 py-1 rounded">NODE.JS</span>
+</div>
+<h3 class="font-headline-md text-xl text-primary">Course Booking API</h3>
+<p class="font-body-md text-sm text-on-surface-variant line-clamp-3">
+                        API for managing course enrollments, featuring user registration, authentication, and archival workflows.
+                    </p>
+<div class="pt-4 mt-auto">
+<button class="text-primary font-label-tech text-xs uppercase tracking-widest flex items-center gap-2 group/btn">
+                            Access Docs <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="bg-surface-container-low hud-border rounded-lg overflow-hidden group hover:scale-[1.02] transition-all duration-300 hud-glow flex flex-col h-full">
+<div class="h-48 overflow-hidden relative">
+<img alt="Course Booking App" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLvBMAkbnoWIszcvGS9KHsoMsXbJ2Dkj6aj0n0DnV4sGbSb-Rv-uZCLsH1MyesL7nYuy_dnNp0rtb5ofWq9iiU_rT06PgkaW0fcFw5LJB_joFjd0FKsEV8WmcqIRuq8BdVm-nEUD-G_uYSVD4JckzR4KqKirXxsPDppqKUx3iH0zK-38xPsq_Eun2Din3OxWZp4bQ_ibMAkbu6X7jn19ZmYqpglBn5sBxsPePeKVqIVbkTxQA0nH9dTNObGf"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+</div>
+<div class="p-6 flex flex-col flex-grow space-y-4">
+<div class="flex gap-2 flex-wrap">
+<span class="font-label-tech text-[10px] bg-primary/10 text-primary px-2 py-1 rounded">MERN</span>
+<span class="font-label-tech text-[10px] bg-surface-container-high text-on-surface-variant px-2 py-1 rounded">MONGODB</span>
+</div>
+<h3 class="font-headline-md text-xl text-primary">Course Booking App</h3>
+<p class="font-body-md text-sm text-on-surface-variant line-clamp-3">
+                        Full-stack enrollment system with profile management and seamless course browsing for authenticated users.
+                    </p>
+<div class="pt-4 mt-auto">
+<button class="text-primary font-label-tech text-xs uppercase tracking-widest flex items-center gap-2 group/btn">
+                            Launch UI <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">rocket_launch</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Capstone Placeholders -->
+<div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="hud-border bg-surface-container/30 p-6 rounded flex items-center gap-4 opacity-50 grayscale hover:grayscale-0 transition-all cursor-not-allowed group">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary">lock</span>
+<div>
+<p class="font-label-tech text-xs text-on-surface-variant uppercase">Capstone Placeholder</p>
+<p class="font-body-md text-sm text-text-ghost">Data to be filled...</p>
+</div>
+</div>
+<div class="hud-border bg-surface-container/30 p-6 rounded flex items-center gap-4 opacity-50 grayscale hover:grayscale-0 transition-all cursor-not-allowed group">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary">lock</span>
+<div>
+<p class="font-label-tech text-xs text-on-surface-variant uppercase">Capstone Placeholder</p>
+<p class="font-body-md text-sm text-text-ghost">Data to be filled...</p>
+</div>
+</div>
+<div class="hud-border bg-surface-container/30 p-6 rounded flex items-center gap-4 opacity-50 grayscale hover:grayscale-0 transition-all cursor-not-allowed group">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary">lock</span>
+<div>
+<p class="font-label-tech text-xs text-on-surface-variant uppercase">Capstone Placeholder</p>
+<p class="font-body-md text-sm text-text-ghost">Data to be filled...</p>
+</div>
+</div>
+</div>
+</section>
+<div class="section-divider my-section-gap"></div>
+<!-- Tools Cloud Section -->
+<section class="px-gutter max-w-container-max mx-auto py-20 overflow-hidden" id="tools">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">Tech Arsenal</h2>
+<p class="font-instructional text-instructional text-on-surface-variant uppercase tracking-[0.2em] mt-2">Tools &amp; Systems Mastered</p>
+</div>
+<div class="flex flex-wrap justify-center gap-12 opacity-80">
+<!-- Skill Icons Simulation -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-16 h-16 hud-border rounded-full flex items-center justify-center bg-surface-container group-hover:border-primary group-hover:shadow-[0_0_15px_rgba(212,175,55,0.2)] transition-all">
+<span class="material-symbols-outlined text-primary text-3xl">terminal</span>
+</div>
+<span class="font-label-tech text-[10px] text-on-surface-variant group-hover:text-primary">REACT</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-16 h-16 hud-border rounded-full flex items-center justify-center bg-surface-container group-hover:border-primary group-hover:shadow-[0_0_15px_rgba(212,175,55,0.2)] transition-all">
+<span class="material-symbols-outlined text-primary text-3xl">javascript</span>
+</div>
+<span class="font-label-tech text-[10px] text-on-surface-variant group-hover:text-primary">NODE.JS</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-16 h-16 hud-border rounded-full flex items-center justify-center bg-surface-container group-hover:border-primary group-hover:shadow-[0_0_15px_rgba(212,175,55,0.2)] transition-all">
+<span class="material-symbols-outlined text-primary text-3xl">database</span>
+</div>
+<span class="font-label-tech text-[10px] text-on-surface-variant group-hover:text-primary">MONGODB</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-16 h-16 hud-border rounded-full flex items-center justify-center bg-surface-container group-hover:border-primary group-hover:shadow-[0_0_15px_rgba(212,175,55,0.2)] transition-all">
+<span class="material-symbols-outlined text-primary text-3xl">sports_esports</span>
+</div>
+<span class="font-label-tech text-[10px] text-on-surface-variant group-hover:text-primary">UNITY</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-16 h-16 hud-border rounded-full flex items-center justify-center bg-surface-container group-hover:border-primary group-hover:shadow-[0_0_15px_rgba(212,175,55,0.2)] transition-all">
+<span class="material-symbols-outlined text-primary text-3xl">api</span>
+</div>
+<span class="font-label-tech text-[10px] text-on-surface-variant group-hover:text-primary">REST API</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-16 h-16 hud-border rounded-full flex items-center justify-center bg-surface-container group-hover:border-primary group-hover:shadow-[0_0_15px_rgba(212,175,55,0.2)] transition-all">
+<span class="material-symbols-outlined text-primary text-3xl">deployed_code</span>
+</div>
+<span class="font-label-tech text-[10px] text-on-surface-variant group-hover:text-primary">GIT</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-16 h-16 hud-border rounded-full flex items-center justify-center bg-surface-container group-hover:border-primary group-hover:shadow-[0_0_15px_rgba(212,175,55,0.2)] transition-all">
+<span class="material-symbols-outlined text-primary text-3xl">palette</span>
+</div>
+<span class="font-label-tech text-[10px] text-on-surface-variant group-hover:text-primary">DESIGN</span>
+</div>
+</div>
+</section>
+<div class="section-divider my-section-gap"></div>
+<!-- Contact Section -->
+<section class="px-gutter max-w-container-max mx-auto py-20 mb-20" id="contact">
+<div class="bg-surface-container hud-border p-8 md:p-16 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 blur-[80px] pointer-events-none"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 relative z-10">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary leading-tight">Get In <br/> Touch</h2>
+<div class="mt-8 flex items-center gap-4 text-primary">
+<span class="key-prompt font-instructional text-xs">E</span>
+<p class="font-instructional text-instructional uppercase tracking-widest">Let's start a new questline together.</p>
+</div>
+<div class="mt-12 space-y-6">
+<div class="flex items-center gap-4 group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">mail</span>
+<p class="font-body-md text-on-surface">hello@joaquin.com</p>
+</div>
+<div class="flex items-center gap-4 group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">location_on</span>
+<p class="font-body-md text-on-surface">Philippines, Earth</p>
+</div>
+</div>
+</div>
+<form class="space-y-6 bg-surface-base p-6 md:p-8 hud-border rounded-lg">
+<div class="space-y-2">
+<label class="font-label-tech text-xs text-on-surface-variant uppercase">Identifier (Name)</label>
+<input class="w-full bg-surface-container border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-on-surface p-3 transition-all" placeholder="Enter your alias..." type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-tech text-xs text-on-surface-variant uppercase">Frequency (Email)</label>
+<input class="w-full bg-surface-container border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-on-surface p-3 transition-all" placeholder="email@nexus.com" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-tech text-xs text-on-surface-variant uppercase">Message Pack</label>
+<textarea class="w-full bg-surface-container border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-on-surface p-3 transition-all" placeholder="Tell me about your vision..." rows="4"></textarea>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-4 font-label-tech font-bold hover:bg-primary transition-transform uppercase tracking-widest flex items-center justify-center gap-2">
+                        SEND DATA <span class="material-symbols-outlined text-sm">send</span>
+</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-base border-t border-outline-variant/20 py-section-gap">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-gutter max-w-container-max mx-auto gap-8">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="text-primary font-label-tech">JOAQUIN.COM // SYSTEM_V2.0</span>
+<p class="font-instructional text-[10px] text-on-surface-variant uppercase tracking-widest">© 2024 Joaquin Cervero. Press [E] to Teleport Home.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-on-surface-variant font-instructional text-xs uppercase tracking-widest hover:text-primary transition-colors" href="#">Github</a>
+<a class="text-on-surface-variant font-instructional text-xs uppercase tracking-widest hover:text-primary transition-colors" href="#">LinkedIn</a>
+<a class="text-on-surface-variant font-instructional text-xs uppercase tracking-widest hover:text-primary transition-colors" href="#">Itch.io</a>
+</div>
+<div class="flex gap-4">
+<div class="w-8 h-8 hud-border flex items-center justify-center rounded hover:border-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-sm text-on-surface-variant group-hover:text-primary">language</span>
+</div>
+<div class="w-8 h-8 hud-border flex items-center justify-center rounded hover:border-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-sm text-on-surface-variant group-hover:text-primary">terminal</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    // Micro-interaction for [E] keys
+    document.addEventListener('keydown', (e) => {
+        if (e.key.toLowerCase() === 'e') {
+            const keys = document.querySelectorAll('.key-prompt');
+            keys.forEach(key => {
+                key.style.transform = 'translateY(2px)';
+                key.style.borderBottomWidth = '1px';
+                setTimeout(() => {
+                    key.style.transform = 'translateY(0)';
+                    key.style.borderBottomWidth = '3px';
+                }, 100);
+            });
+        }
+    });
+
+    // Simple smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+</script>
+</body></html>
